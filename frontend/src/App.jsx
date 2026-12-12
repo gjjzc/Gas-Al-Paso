@@ -31,6 +31,7 @@ import { Cobertura } from './pages/admin/Cobertura.jsx';
 import { Cuadratura } from './pages/admin/Cuadratura.jsx';
 import { Clientes, ClienteDetalle } from './pages/admin/Clientes.jsx';
 import { Auditoria } from './pages/admin/Auditoria.jsx';
+import { ReporteOracle } from './pages/admin/ReporteOracle.jsx';
 function Protegida({ roles }) {
   const auth = useAuth();
   const location = useLocation();
@@ -141,6 +142,7 @@ export function App() {
             <Route path="cobertura" element={<Cobertura />} />
             <Route path="cuadratura" element={<Cuadratura />} />
             <Route path="auditoria" element={<Auditoria />} />
+            <Route path="reportes" element={<ReporteOracle />} />
           </Route>
         </Route>
         <Route element={<Protegida />}>

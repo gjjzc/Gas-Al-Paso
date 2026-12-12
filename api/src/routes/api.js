@@ -9,6 +9,7 @@ import * as carrito from '../controllers/carrito.js';
 import * as ventas from '../controllers/ventas.js';
 import * as clientes from '../controllers/clientes.js';
 import * as control from '../controllers/control.js';
+import { reporteOracle } from '../services/oracle.js';
 
 export const apiRouter = Router();
 apiRouter.post('/auth/login', auth.login);
@@ -63,4 +64,5 @@ apiRouter.post('/cargas', autenticar, permitir('ADMIN'), control.cargar);
 apiRouter.get('/cargas', autenticar, permitir('ADMIN'), control.cargas);
 apiRouter.get('/cierre', autenticar, permitir('REPARTIDOR'), control.propio);
 apiRouter.post('/cierre', autenticar, permitir('REPARTIDOR'), control.cerrar);
+apiRouter.get('/reportes/oracle', autenticar, permitir('ADMIN'), async (req, res) => res.json(await reporteOracle()));
 apiRouter.get('/cuadratura', autenticar, permitir('ADMIN'), control.cuadratura);
