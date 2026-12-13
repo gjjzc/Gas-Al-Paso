@@ -25,6 +25,26 @@ services:
       start_period: 20s
     restart: unless-stopped
 
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_ADMIN_PASSWORD:?Completa ORACLE_ADMIN_PASSWORD en .env}
+      APP_USER: ${ORACLE_APP_USER:?Completa ORACLE_APP_USER en .env}
+      APP_USER_PASSWORD: ${ORACLE_APP_PASSWORD:?Completa ORACLE_APP_PASSWORD en .env}
+    ports:
+      - "${ORACLE_HOST_PORT:-1523}:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./db/oracle:/opt/gas-oracle:ro
+      - ./db/oracle/install.sh:/container-entrypoint-initdb.d/install.sh:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
   redis:
     image: redis:7-alpine
     environment:
@@ -58,6 +78,9 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Completa REDIS_PASSWORD en .env}
+      ORACLE_USER: ${ORACLE_APP_USER}
+      ORACLE_PASSWORD: ${ORACLE_APP_PASSWORD}
+      ORACLE_CONNECT: oracle:1521/FREEPDB1
     ports:
       - "4000:4000"
     depends_on:
@@ -93,3 +116,4 @@ volumes:
   mongo_data:
   mongo_keyfile:
   redis_data:
+  oracle_data:

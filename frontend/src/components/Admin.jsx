@@ -19,6 +19,7 @@ export function LayoutAdmin() {
           <NavLink to="/admin/cobertura">Comunas de reparto</NavLink>
           <NavLink to="/admin/cuadratura">Cuadratura</NavLink>
           <NavLink to="/admin/auditoria">Auditoría</NavLink>
+          <NavLink to="/admin/reportes">Reporte Oracle</NavLink>
         </nav>
         <p className="nota">Del primer balón al cierre del día.</p>
       </aside>
